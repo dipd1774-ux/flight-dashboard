@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f35"><meta name="description" content="Free flight booking dashboard demo">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>FlyDesk — Flight Dashboard</title>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><span class="brand-mark">✈</span><span>flydesk</span></div>
+  <div class="profile"><div class="avatar">LH</div><div><b>Leila Haddad</b><small>Travel manager</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav>
+    <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+    <button class="nav" data-page="flights">✈ <span>Flights</span><i id="flightCount">20</i></button>
+    <button class="nav" data-page="wallet">▣ <span>Wallet</span></button>
+    <button class="nav" data-page="reports">▤ <span>Reports</span></button>
+    <button class="nav" data-page="statistics">▥ <span>Statistics</span></button>
+    <button class="nav" data-page="settings">⚙ <span>Settings</span></button>
+  </nav>
+  <div class="sidebar-bottom"><small>QUICK ACCESS</small><div class="mini-avatars"><span>AM</span><span>JR</span><span>SK</span><b>+4</b></div><div class="help">ⓘ <span>Help & support</span></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="hamb" id="hamb">☰</button><div><small>MONDAY, 18 DECEMBER 2026</small><h1 id="pageTitle">Flight overview</h1></div><div class="top-actions"><button class="icon-btn" title="Notifications">♧</button><div class="top-user">LH</div></div></header>
+<section id="dashboardPage" class="page">
+  <div class="welcome"><div><h2>Find your next flight</h2><p>Search, compare and manage your travel in one place.</p></div><span class="pill">● SYSTEM ONLINE</span></div>
+  <div class="search-card">
+    <div class="trip-tabs"><button class="trip active" data-trip="One way">ONE WAY</button><button class="trip" data-trip="Round trip">ROUND TRIP</button><button class="trip" data-trip="Multi city">MULTI CITY</button><span class="spacer"></span><span class="muted">✦ Economy</span></div>
+    <div class="search-grid">
+      <label>FROM <div class="field"><span>⌖</span><input id="from" value="London (LHR)" aria-label="From"></div></label>
+      <button class="swap" id="swap" title="Swap airports">⇄</button>
+      <label>TO <div class="field"><span>⌖</span><input id="to" value="Mumbai (BOM)" aria-label="To"></div></label>
+      <label>DEPARTURE <div class="field"><span>▣</span><input id="depart" type="date" value="2026-12-18"></div></label>
+      <label>TRAVELLERS <div class="field"><span>♙</span><select id="travellers"><option>2 Travellers</option><option>1 Traveller</option><option>3 Travellers</option><option>4 Travellers</option></select></div></label>
+      <button class="search-btn" id="searchBtn">SEARCH FLIGHTS　→</button>
+    </div>
+  </div>
+  <div class="stats">
+    <article class="stat"><span>Total bookings</span><b>1,284</b><small class="up">↗ 12.8% this month</small><div class="spark">▂ ▄ ▃ ▆ ▅ ▇</div></article>
+    <article class="stat"><span>Travel spend</span><b>$48,290</b><small class="up">↗ 8.2% this month</small><div class="spark">▂ ▃ ▅ ▄ ▇ ▆</div></article>
+    <article class="stat"><span>Upcoming trips</span><b>36</b><small class="neutral">Across 12 destinations</small><div class="spark">▃ ▅ ▄ ▆ ▅ ▇</div></article>
+  </div>
+  <div class="results-head"><div><h2>Available flights <span id="resultCount">(20)</span></h2><p>Example results for your selected route</p></div><div class="result-actions"><input id="filter" placeholder="Filter airline..." aria-label="Filter airline"><select id="sort"><option value="recommended">Recommended</option><option value="price">Lowest price</option><option value="duration">Shortest duration</option></select></div></div>
+  <div class="content-grid">
+    <div class="flight-list" id="flightList"></div>
+    <aside class="route-card"><div class="route-title"><b>Route overview</b><span class="pill">DIRECT</span></div><div class="route-map"><svg viewBox="0 0 300 170" role="img" aria-label="Decorative route map"><path d="M10 90 Q45 5 100 52 T180 55 T290 25 M0 130 Q65 90 110 130 T220 120 T300 145" fill="none" stroke="#aac2b5" stroke-width="1.2" stroke-dasharray="3 5"/><path d="M60 115 Q145 10 245 76" fill="none" stroke="#d2ae38" stroke-width="2.5" stroke-dasharray="5 4"/><circle cx="60" cy="115" r="5" fill="#d2ae38"/><circle cx="245" cy="76" r="5" fill="#d2ae38"/><text x="45" y="137" font-size="10" fill="#315d50">LHR</text><text x="250" y="66" font-size="10" fill="#315d50">BOM</text><text x="139" y="80" font-size="17" fill="#315d50">✈</text></svg></div><div class="route-points"><div><b id="routeFrom">LHR</b><small>London, UK</small></div><div class="route-line"></div><div><b id="routeTo">BOM</b><small>Mumbai, India</small></div></div><div class="route-foot"><span>Average duration</span><b>9h 10m</b></div><div class="route-foot"><span>Best fare from</span><b class="gold">$742</b></div></aside>
+  </div>
+</section>
+<section id="otherPage" class="page hidden"><div class="panel"><h2 id="otherTitle">Your workspace</h2><p id="otherText">Choose an item from the sidebar to explore your travel workspace.</p><div id="settingsArea"></div></div></section>
+</main></div>
+<div class="toast" id="toast"></div>
+<div class="modal hidden" id="modal"><div class="modal-box"><button class="modal-close" id="closeModal">×</button><div class="modal-icon">✈</div><h2>Demo booking</h2><p id="modalText">This is a sample flight. No payment or real reservation will be made.</p><button class="search-btn full" id="confirmDemo">CONFIRM DEMO</button></div></div>
+<script src="app.js"></script>
+</body></html>
